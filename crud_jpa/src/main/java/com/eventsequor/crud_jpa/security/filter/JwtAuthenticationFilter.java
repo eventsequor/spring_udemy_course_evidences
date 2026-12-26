@@ -43,9 +43,7 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             user = new ObjectMapper().readValue(request.getInputStream(), User.class);
             username = user.getUsername();
             password = user.getPassword();
-        } catch (DatabindException e) {
-            throw new RuntimeException(e);
-        } catch (StreamReadException e) {
+        } catch (DatabindException | StreamReadException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {
             throw new RuntimeException(e);
