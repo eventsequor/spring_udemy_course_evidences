@@ -37,6 +37,6 @@ let invoice = {
     }
 };
 
-const invoice2 = invoice;
+const invoice2 = { ...invoice }; // Here we create a object copy
  
-console.log(`Are invoices iequlas? ${invoice === invoice2}`)
+console.log(`Are invoices iequlas? ${invoice === invoice2}`);
